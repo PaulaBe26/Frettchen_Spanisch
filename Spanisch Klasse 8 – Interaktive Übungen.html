@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>Spanisch Klasse 8 – Übungen</title>
+<meta name="claude:search" content="Interaktive Spanisch-Übungen für Klasse 8 zu Steigerung (Komparativ, Superlativ), otro/-a, pedir und conocer, direkte Objektpronomen und futuro inmediato. Lückentexte mit Prüfen-Button und Lösungen, ähnlich einem Arbeitsblatt oder Online-Quiz.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--bg:#f6faf1;--card:#fff;--tx:#1f2a1c;--mut:#5d6b58;--ac:#2f7d32;--rd:#c62839;--ok:#2e7d32;--okb:#e3f4e1;--bad:#c62839;--badb:#fde8ea;--warn:#b26a00;--warnb:#fff1d6;--bd:#d5e2cd;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#141a12;--card:#1e271b;--tx:#e8f0e4;--mut:#9fb096;--ac:#7fd083;--rd:#ff7d8c;--ok:#8fdc93;--okb:#1d3a1f;--bad:#ff8c99;--badb:#44202a;--warn:#ffc266;--warnb:#443511;--bd:#33432f;color-scheme:dark}}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif}
+main{max-width:820px;margin:0 auto;padding:16px}
+h1{font-size:1.5rem;margin:.3em 0}
+.sub{color:var(--mut);margin:0 0 12px}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
+.tabs button{border:1px solid var(--bd);background:var(--card);color:var(--tx);padding:8px 14px;border-radius:20px;cursor:pointer;font:inherit}
+.tabs button.on{background:var(--ac);color:var(--bg);border-color:var(--ac)}
+.score{position:sticky;top:env(safe-area-inset-top,0px);background:var(--bg);padding:6px 0;color:var(--mut);font-size:.9rem;z-index:5}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:16px;margin:14px 0}
+.card h2{font-size:1.1rem;margin:0 0 4px;color:var(--rd)}
+.card h2 span{color:var(--tx)}
+.ins{margin:0 0 2px;font-weight:600}
+.de{margin:0 0 10px;color:var(--mut);font-size:.9rem}
+.wb{background:var(--okb);border-radius:8px;padding:6px 10px;margin:6px 0 10px;font-size:.92rem}
+.it{margin:8px 0;overflow-x:auto}
+.it input{font:inherit;border:0;border-bottom:2px solid var(--ac);background:transparent;color:var(--tx);padding:1px 4px;margin:0 2px;text-align:center;min-width:5ch;border-radius:3px}
+.it input:focus{outline:2px solid var(--ac)}
+.it input.ok{background:var(--okb);border-color:var(--ok)}
+.it input.bad{background:var(--badb);border-color:var(--bad)}
+.it input.warn{background:var(--warnb);border-color:var(--warn)}
+.sol{color:var(--ok);font-size:.85rem;font-weight:600}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:12px}
+.row button{font:inherit;border:1px solid var(--ac);background:var(--ac);color:var(--bg);padding:7px 14px;border-radius:8px;cursor:pointer}
+.row button.s{background:transparent;color:var(--ac)}
+.res{font-weight:600}
+.hide{display:none}
+</style>
+</head>
+<body>
+<main>
+<h1>🇪🇸 Español – Práctica 8</h1>
+<p class="sub">Tippe die fehlenden Formen ein und klicke auf „Prüfen“. Grün = richtig, orange = fast (Akzent fehlt), rot = falsch. Groß- und Kleinschreibung ist egal.</p>
+<div class="tabs" id="tabs"></div>
+<div class="score" id="score"></div>
+<div id="out"></div>
+</main>
+<script>
+const T=["Suplemento 3","¡Acuérdate! 3B","Autocontrol 3"];
+/* Markup: {Lösung1/Lösung2;Hinweis} */
+const E=[
+{s:0,t:"2 · El superlativo",i:"¿Cuáles son las cosas más interesantes para ti? Utiliza el superlativo.",d:"Bilde den Superlativ (Beispiel: la ciudad más bonita).",k:[
+"Para mí {la ciudad más bonita;la ciudad • bonito} es Hamburgo. (Beispiel)",
+"Para mí {la película más interesante;la película • interesante} es …",
+"Para mí {la mejor comida;la comida • bueno} es …",
+"Para mí {las asignaturas más aburridas;las asignaturas • aburrido} son …",
+"Para mí {el cómic más divertido;el cómic • divertido} es …",
+"Para mí {el mejor grupo de música;el grupo de música • bueno} es …",
+"Para mí {la persona más creativa de la clase/la persona más creativa;la persona de la clase • creativo} es …",
+"Para mí {el peor día de la semana;el día de la semana • malo} es …"]},
+{s:0,t:"3 · El comparativo",i:"Lili escribe en su diario sobre su visita a Galicia. Completa las frases con las formas del comparativo.",d:"+ = más … que, − = menos … que, = = tan … como. Achtung: bueno → mejor, malo → peor.",k:[
+"Estas vacaciones son {mejores que;+ bueno} las vacaciones que hacemos normalmente. Con Isma el camino es {menos aburrido que;− aburrido} solo con mis padres. Solo sus chistes… ¡son {peores que;+ malo} los chistes de papá! Galicia es {más verde que;+ verde} Madrid, y para mí el paisaje aquí es {más bonito que;+ bonito} en Madrid! Además, la gente aquí es {tan generosa como;= generoso} y es {tan simpática como;= simpático} allí. Pero la comida gallega es {mejor que;+ bueno} la comida de Madrid. Todos los días escucho a mucha gente en el Camino que habla alemán. ¡Mola mucho! ¡Pero el alemán es {más difícil que;+ difícil} el gallego!"]},
+{s:0,t:"4 · El superlativo absoluto",i:"Ismael también cuenta sobre su experiencia en el Camino. Forma frases con las formas del superlativo absoluto.",d:"Endung -ísimo/-a/-os/-as (Beispiel: divertido → divertidísimo).",k:[
+"La gente es {divertidísima;divertido}. (Beispiel)",
+"Las historias son {interesantísimas;interesante}.",
+"Las camas son {durísimas;duro}.",
+"Los habitantes de los lugares son {generosísimos;generoso}.",
+"Las pausas son {importantísimas;importante}.",
+"Los peregrinos son {majísimos;majo}."]},
+{s:0,t:"5 · Los verbos pedir y conocer",i:"Lili, sus padres e Ismael están haciendo el Camino de Santiago. Completa las frases con la forma correcta de los verbos.",d:"pedir (e → i) und conocer (yo: conozco).",k:[
+"Los padres de Lili {piden;pedir} una bebida en un bar. Lili {pide;pedir} un helado.",
+"No {conozco;conocer/yo} el pulpo a la gallega. ¿Es rico?",
+"Lili, tú {pides;pedir} un bocadillo de tortilla y yo {pido;pedir} un bocadillo de queso, ¿vale?",
+"Antes de comer, nosotros {pedimos;pedir} siempre agua.",
+"Ahora Isma y yo {conocemos;conocer} a mucha gente de otros lugares.",
+"Isma, ¿{conoces;conocer/tú} un lugar más mágico que Galicia?",
+"Durante el viaje, los padres de Lili {conocen;conocer} mejor a Ismael."]},
+{s:0,t:"6 · El determinante otro/-a",i:"¿Qué piensa el peregrino misterioso? Completa las frases con las formas correctas de otro/-a.",d:"otro / otra / otros / otras – ohne unbestimmten Artikel!",k:[
+"{Otra;otro/-a} noche más espero al lado de la Catedral. A veces quiero volver a casa, {otros;otro/-a} días solo quiero esperar. Muchas noches pasan rápido, pero {otras;otro/-a} no tienen final. A veces soy paciente, en {otros;otro/-a} momentos no puedo más. Espero a mi chica, pero solo vienen {otras;otro/-a} personas. Muchos de ellos me miran, {otros;otro/-a} no me ven."]},
+{s:0,t:"8 · Los pronombres de complemento directo",i:"Durante el viaje hay muchas cosas que organizar. Completa con los pronombres correctos.",d:"lo / la / los / las / me / te / nos / os",k:[
+"<b>Ismael:</b> Lili, aquí está tu mochila. ¿Dónde {la;la mochila} dejo?",
+"<b>Lili:</b> Allí, en la mesa, ¿{la;la mochila} ves?",
+"<b>Ismael:</b> Lili, mira, aquí están las botellas de agua de tus padres. ¿No {las;las botellas} necesitan?",
+"<b>Lili:</b> Sí, un momento, {los;tus padres} llamo por teléfono.",
+"<b>Madre:</b> Estamos aquí, al lado del albergue, ¿no {nos;nosotros} ves?",
+"<b>Lili:</b> No, no {os;vosotros} veo.",
+"<b>Madre:</b> Queremos comprar bocadillos en la panadería.",
+"<b>Lili:</b> ¿{Los;los bocadillos} compráis para la cena?"]},
+{s:1,t:"2 · El futuro inmediato",i:"Lili habla con Pau sobre las vacaciones. Completa con las formas correctas del futuro inmediato.",d:"ir (voy, vas, va, vamos, vais, van) + a + Infinitiv.",k:[
+"<b>Pau:</b> En las vacaciones {voy a pasar;pasar/yo} dos semanas en los Pirineos. ¿Qué {vas a hacer;hacer/tú}?",
+"<b>Lili:</b> Pues, mis padres y yo {vamos a hacer;hacer} una parte del Camino de Santiago.",
+"<b>Pau:</b> Uf, entonces {vais a caminar;caminar/vosotros} mucho. Y seguro que tus padres {van a visitar;visitar} todas las iglesias y muchos monumentos… ¡Esto {va a ser;ser} aburridísimo!",
+"<b>Lili:</b> ¡Nooo!, ¡Ismael también {va a ir;ir} con nosotros! {Vamos a charlar;charlar/nosotros}, {vamos a escuchar;escuchar/nosotros} música…",
+"<b>Pau:</b> Es verdad. Con Ismael {vas a disfrutar;disfrutar/tú} mucho más del Camino. ¿Me {vas a mandar;mandar/tú} mensajes y fotos?"]},
+{s:2,t:"1 · Vocabulario",i:"Completa la descripción con las palabras que faltan (Strandfoto, S. 53).",d:"Bildabhängig: Mehrere Lösungen sind möglich, Lehrkraft bitte kurz prüfen.",w:"Vorschläge: playa · mar · hotel · cielo · nubes · montañas · bar · chiringuito · paseo · barco · rocas",k:[
+"En el primer plano está la {playa;} . ¡Hay muchísima gente! En el {mar;} hay olas. A la derecha hay un {hotel;} moderno. En el centro hay un {chiringuito/bar/restaurante/paseo/camino;} . Al fondo hay {montañas/colinas/rocas;} y, a la izquierda, vemos el {puerto/barco/faro/pueblo/hotel/mar;} . El {cielo;} es azul y no hay {nubes;} ."]},
+{s:2,t:"2 · El superlativo (familia de perros)",i:"Describe a esta familia de perros. Utiliza el superlativo de los adjetivos.",d:"+ = más …, − = menos … (Lina, Lui, Lara, Lucho).",k:[
+"Lina es la {más tranquila;+ tranquilo}.",
+"Lui es el {más grande;+ grande}.",
+"Lara es la {más inteligente;+ inteligente}.",
+"Lucho es el {menos simpático;− simpático}."]},
+{s:2,t:"3 · Comparativo o superlativo",i:"Completa las frases sobre España con los adjetivos en comparativo o superlativo.",d:"Entscheide: Vergleich (… que / tan … como) oder Superlativ (el/la más …).",k:[
+"1. Madrid es {más grande que;+ grande} Barcelona, pero es {menos antigua;− antiguo/-a}. Cádiz es la ciudad {más antigua;+ antiguo/-a} de España.",
+"2. La Alhambra de Granada es {tan famosa como;= famoso/-a} la Sagrada Familia de Barcelona.",
+"3. Las playas de Galicia son {menos conocidas que;− conocido/-a} las de Mallorca."]},
+{s:2,t:"4 · El determinante otro/-a",i:"Completa los diálogos con las formas correctas de otro/-a.",d:"otro / otra / otros / otras",k:[
+"1. –Este boli no va bien. ¿Tienes {otro;} ? –No, pero tengo {otra;} cosa, mira este lápiz.",
+"2. –¿Seguro que Lili vive aquí? ¿No es {otra;} calle? –No, no, es esta calle, pero es {otro;} número.",
+"3. –Estos juegos son muy aburridos. ¿No podemos jugar a {otros;} juegos o hacer {otras;} actividades?"]},
+{s:2,t:"5 · Los pronombres de complemento directo",i:"Completa los diálogos con los pronombres de complemento directo.",d:"lo / la / los / las / me / te / nos / os",k:[
+"1. –¿Tienes el zumo? –Sí, aquí {lo;} tengo. –¿Y los bocadillos? –También {los;} tengo.",
+"2. –Lili, Ismael, ¿dónde estáis? No {os;} veo. –Pero mamá, estamos al lado de la iglesia, ¿no {nos;} ves?",
+"3. –Pau, ahora no puedo. ¿{Me;} llamas más tarde? –Claro, Álex, {te;} llamo luego."]}
+];
+const norm=s=>s.toLowerCase().replace(/\s+/g,' ').replace(/[.,;!?¿¡]+$/,'').trim();
+const strip=s=>norm(s).normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+const R={};let cur=0;
+const tabs=document.getElementById('tabs'),out=document.getElementById('out'),sc=document.getElementById('score');
+T.forEach((n,i)=>{const b=document.createElement('button');b.textContent=n;b.onclick=()=>{cur=i;draw()};tabs.append(b)});
+function score(){let o=0,t=0;Object.values(R).forEach(r=>{o+=r.o;t+=r.t});sc.textContent=t?`Gesamt: ${o} von ${t} geprüften Lücken richtig`:'Noch nichts geprüft.'}
+function build(e,idx){
+ const c=document.createElement('div');c.className='card';
+ let h=`<h2>${e.t.replace(/^(\d+)/,'<span>$1</span>')}</h2><p class="ins">${e.i}</p><p class="de">${e.d}</p>`;
+ if(e.w)h+=`<div class="wb">${e.w}</div>`;
+ e.k.forEach(x=>{h+='<div class="it">'+x.replace(/\{([^}]*)\}/g,(m,g)=>{const[a,p]=g.split(';');const l=Math.max(...a.split('/').map(z=>z.length));return `<input data-a="${a}" placeholder="${(p||'').trim()}" style="width:${Math.max(l*.62+2,8)}em" autocomplete="off" autocapitalize="off" spellcheck="false">`})+'</div>'});
+ h+='<div class="row"><button class="chk">Prüfen</button><button class="s sh">Lösung zeigen</button><button class="s rs">Neu starten</button><span class="res"></span></div>';
+ c.innerHTML=h;
+ const ins=[...c.querySelectorAll('input')],res=c.querySelector('.res');
+ c.querySelector('.chk').onclick=()=>{let o=0,w=0;ins.forEach(i=>{const v=norm(i.value),A=i.dataset.a.split('/');i.classList.remove('ok','bad','warn');
+  if(A.map(norm).includes(v)&&v){i.classList.add('ok');o++}
+  else if(v&&A.map(strip).includes(strip(v))){i.classList.add('warn');w++}
+  else i.classList.add('bad')});
+  res.textContent=`${o} von ${ins.length} richtig`+(w?` · ${w}× Akzent/Schreibweise prüfen`:'')+(o===ins.length?' 🎉':'');
+  res.style.color=o===ins.length?'var(--ok)':'var(--mut)';R[idx]={o,t:ins.length};score()};
+ c.querySelector('.sh').onclick=()=>{ins.forEach(i=>{i.value=i.dataset.a.split('/')[0];i.classList.remove('bad','warn');i.classList.add('ok')});res.textContent='Lösung eingeblendet.';delete R[idx];score()};
+ c.querySelector('.rs').onclick=()=>{ins.forEach(i=>{i.value='';i.classList.remove('ok','bad','warn')});res.textContent='';delete R[idx];score()};
+ return c}
+function draw(){[...tabs.children].forEach((b,i)=>b.classList.toggle('on',i===cur));out.innerHTML='';E.forEach((e,i)=>{if(e.s===cur)out.append(build(e,i))});score()}
+draw();
+</script>
+</body>
+</html>
